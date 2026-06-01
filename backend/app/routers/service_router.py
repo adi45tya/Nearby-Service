@@ -56,13 +56,13 @@ def find_nearby_services(
 
 @router.get("/")
 def get_services(db: Session = Depends(get_db)):
-    # 1. Database madhun sgylyaa services pull karne
+    # 1. pull all servicec ffrom the database
     services = db.query(Service).all()
     
-    # 2. Response standard payload object list tayar karne
+    # 2. create response standard payload object list
     result = []
     for service in services:
-        # PostGIS binary location format la coordinate attributes madhe extract karne
+        # Postgis binary location format la coordinate attributes madhe extract karne
         shape_point = to_shape(service.location)
         
         result.append({
@@ -70,8 +70,8 @@ def get_services(db: Session = Depends(get_db)):
             "name": service.name,
             "category": service.category,
             "rating": service.rating,
-            "latitude": shape_point.y,   # shape.y mhanje latitude number
-            "longitude": shape_point.x,  # shape.x mhanje longitude number
+            "latitude": shape_point.y,   # shape.y meann latitude number
+            "longitude": shape_point.x,  # shape.x meann longitude number
             "created_at": service.created_at
         })
         
@@ -82,7 +82,7 @@ def get_services(db: Session = Depends(get_db)):
 def create_service(
     service: ServiceCreate,
     db: Session = Depends(get_db),
-    # admin = Depends(get_current_admin)
+    admin = Depends(get_current_admin)
 ):
 
     location = WKTElement(
@@ -143,8 +143,11 @@ def get_service(service_id: int, db: Session = Depends(get_db)):
     }
 
 @router.delete("/{service_id}")                    #delete service by id
-def delete_service(service_id: int, db: Session = Depends(get_db)):
-
+def delete_service(
+    service_id: int, 
+    db: Session = Depends(get_db),
+    admin = Depends(get_current_admin)
+   ): 
     service = db.query(Service).filter(Service.id == service_id).first()
 
     if not service:
@@ -152,7 +155,7 @@ def delete_service(service_id: int, db: Session = Depends(get_db)):
 
     db.delete(service)
     db.commit()
-    # admin = Depends(get_current_admin)
+   
     return {"message": "Service Deleted Successfully"}
 
 
@@ -161,7 +164,7 @@ def update_service(
     service_id: int,
     service_data: ServiceUpdate,
     db: Session = Depends(get_db),
-    # admin = Depends(get_current_admin)
+    admin = Depends(get_current_admin)
 ):
 
     service = db.query(Service).filter(Service.id == service_id).first()

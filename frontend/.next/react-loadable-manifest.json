@@ -1,0 +1,20 @@
+{
+  "app\\components\\servicemap.jsx -> leaflet": {
+    "id": "app\\components\\servicemap.jsx -> leaflet",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_leaflet_dist_leaflet-src_js.js"
+    ]
+  },
+  "app\\components\\servicemap.jsx -> react-leaflet": {
+    "id": "app\\components\\servicemap.jsx -> react-leaflet",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_react-leaflet_lib_index_js.js"
+    ]
+  },
+  "app\\search\\page.jsx -> ../components/servicemap": {
+    "id": "app\\search\\page.jsx -> ../components/servicemap",
+    "files": [
+      "static/chunks/_app-pages-browser_app_components_servicemap_jsx.js"
+    ]
+  }
+}

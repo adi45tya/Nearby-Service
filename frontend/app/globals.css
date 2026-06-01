@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.008 90);
+  --foreground: oklch(0.2 0.03 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.03 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.03 260);
+  --primary: oklch(0.55 0.13 200);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.02 200);
+  --secondary-foreground: oklch(0.25 0.04 220);
+  --muted: oklch(0.96 0.012 90);
+  --muted-foreground: oklch(0.5 0.025 240);
+  --accent: oklch(0.72 0.17 50);
+  --accent-foreground: oklch(0.2 0.05 40);
+  --success: oklch(0.68 0.15 165);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.78 0.16 75);
+  --warning-foreground: oklch(0.22 0.05 70);
+  --destructive: oklch(0.6 0.21 20);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.012 220);
+  --input: oklch(0.93 0.012 220);
+  --ring: oklch(0.55 0.13 200);
+  --sidebar: oklch(0.97 0.012 200);
+  --sidebar-foreground: oklch(0.25 0.04 220);
+  --sidebar-accent: oklch(0.94 0.02 200);
+  --sidebar-accent-foreground: oklch(0.25 0.04 220);
+  --sidebar-border: oklch(0.9 0.015 210);
+}
+
+* { border-color: var(--border); }
+body { background-color: var(--background); color: var(--foreground); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+.leaflet-container { font: inherit; border-radius: var(--radius); }
+
+/* Reusable input/button look (since no shadcn) */
+.ui-input { display:block; width:100%; height:40px; border-radius: 8px; border:1px solid var(--input); background: var(--card); padding: 0 12px; font-size: 14px; outline:none; transition: box-shadow .15s, border-color .15s; }
+.ui-input:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent); }
+.ui-label { display:block; font-size:13px; font-weight:500; margin-bottom:6px; color: var(--foreground); }
+.ui-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px; padding:0 16px; border-radius:8px; font-size:14px; font-weight:500; cursor:pointer; transition: background .15s, opacity .15s; border: 1px solid transparent; }
+.ui-btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.ui-btn-primary:hover { opacity: .92; }
+.ui-btn-outline { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.ui-btn-outline:hover { background: var(--secondary); }
+.ui-btn-ghost { background: transparent; color: var(--foreground); }
+.ui-btn-ghost:hover { background: var(--secondary); }
+.ui-btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.ui-btn-icon { width: 36px; height: 36px; padding:0; }
+.ui-btn:disabled { opacity:.5; cursor: not-allowed; }
+.ui-card { background: var(--card); color: var(--card-foreground); border:1px solid var(--border); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.ui-badge { display:inline-flex; align-items:center; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 500; }
+.ui-badge-outline { border:1px solid var(--border); color: var(--foreground); }
+.ui-badge-secondary { background: var(--secondary); color: var(--secondary-foreground); }

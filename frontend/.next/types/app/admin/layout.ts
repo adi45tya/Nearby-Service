@@ -1,4 +1,4 @@
-// File: D:\NearbyServicesFinder Project\frontend\app\admin\layout.jsx
+// File: C:\Users\HP\Desktop\RottenGrapes-Project\frontend\app\admin\layout.jsx
 import * as entry from '../../../../app/admin/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

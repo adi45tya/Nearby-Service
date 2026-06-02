@@ -1,8 +1,8 @@
 {
-  "/search/page": "app/search/page.js",
-  "/services/page": "app/services/page.js",
   "/page": "app/page.js",
+  "/services/page": "app/services/page.js",
+  "/search/page": "app/search/page.js",
   "/admin/dashboard/page": "app/admin/dashboard/page.js",
   "/admin/addservices/page": "app/admin/addservices/page.js",
-  "/admin/manageservices/page": "app/admin/manageservices/page.js"
+  "/admin/login/page": "app/admin/login/page.js"
 }

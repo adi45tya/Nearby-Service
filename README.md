@@ -284,7 +284,7 @@ for PostGIS distance queries.
 # Admin Authentication
 
 Admin Credentials:
-Username: Kalpesh
+Username: Aditya
 Password: admin123
 
  if these username n password is not valid then you have to create this in swagger -localhost/8000/docs 

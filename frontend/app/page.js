@@ -61,6 +61,8 @@ export default function HomePage() {
   const [selected, setSelected] = useState(null);
 const [userLocation, setUserLocation] = useState(null);
 
+const [results, setResults] = useState([]);
+
 useEffect(() => {
   if ("geolocation" in navigator) {
     navigator.geolocation.getCurrentPosition(
@@ -106,7 +108,7 @@ useEffect(() => {
        <div className="ui-card overflow-hidden w-full">
   <div className="p-2">
     <ServiceMap
-  services={filtered}
+  services={results}
   center={center}
   userLocation={userLocation}
   onSelect={setSelected}

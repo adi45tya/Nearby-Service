@@ -183,7 +183,10 @@ export default function ServiceMap({
       {services.map((s) => (
         <Marker
           key={s.id}
-          position={[s.lat, s.lng]}
+          position={[
+  Number(s.latitude),
+  Number(s.longitude)
+]}
           icon={createIcon(s.category)}
           eventHandlers={{ click: () => onSelect?.(s) }}
         >

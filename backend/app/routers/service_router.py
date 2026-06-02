@@ -14,7 +14,7 @@ router = APIRouter(
     tags=["Services"]
 )
 
-@router.get("/nearby")            #find nearby services
+@router.get("/nearby")                 #find nearby services based on user location and radius with PostGIS spatial query
 def find_nearby_services(
     latitude: float,
     longitude: float,
@@ -27,16 +27,33 @@ def find_nearby_services(
             id,
             name,
             category,
-            rating
+            rating,
+
+            ROUND(
+                (
+                    ST_Distance(
+                        location::geography,
+                        ST_SetSRID(
+                            ST_MakePoint(:longitude, :latitude),
+                            4326
+                        )::geography
+                    ) / 1000
+                )::numeric,
+                2
+            ) AS distance
+
         FROM services
+
         WHERE ST_DWithin(
             location::geography,
             ST_SetSRID(
                 ST_MakePoint(:longitude, :latitude),
                 4326
             )::geography,
-            :radius
+            :radius * 1000
         )
+
+        ORDER BY distance
     """)
 
     result = db.execute(

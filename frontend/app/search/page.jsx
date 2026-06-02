@@ -61,11 +61,11 @@ function TopNav() {
 }
 
 export default function SearchPage() {
+  const [results, setResults] = useState([]);
   const [lat, setLat] = useState("28.6139");
   const [lng, setLng] = useState("77.2090");
   const [radius, setRadius] = useState("5");
 
-  const [results] = useState([]);
 
   const [submitted, setSubmitted] = useState({
     lat: 28.6139,
@@ -88,15 +88,27 @@ export default function SearchPage() {
     );
   };
 
-  const onSearch = (e) => {
-    e.preventDefault();
+const onSearch = async (e) => {
+  e.preventDefault();
+
+  try {
+    const response = await fetch(
+      `http://localhost:8000/services/nearby?latitude=${lat}&longitude=${lng}&radius=5000`
+    );
+
+    const data = await response.json();
+
+    setResults(data);
 
     setSubmitted({
       lat: parseFloat(lat),
       lng: parseFloat(lng),
       radius: parseFloat(radius),
     });
-  };
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   return (
     <div className="min-h-screen bg-background">
@@ -219,6 +231,18 @@ export default function SearchPage() {
                   }}
                   height="380px"
                 />
+{/* <ServiceMap
+  services={results}
+  center={[submitted.lat, submitted.lng]}
+  radius={submitted.radius}
+  marker={{
+    lat: submitted.lat,
+    lng: submitted.lng,
+    label: `Search Center (${submitted.radius} km)`,
+  }}
+  height="380px"
+/> */}
+
               </div>
             </div>
 
@@ -250,15 +274,30 @@ export default function SearchPage() {
                   </thead>
 
                   <tbody>
-                    <tr>
-                      <td
-                        colSpan={3}
-                        className="py-8 text-center text-muted-foreground"
-                      >
-                        No services available
+                {results.length > 0 ? (
+                  results.map((service) => (
+                    <tr key={service.id}>
+                      <td className="px-4 py-2">
+                        {service.name}
                       </td>
+
+                      <td className="px-4 py-2">
+                        {service.category}
+                      </td>
+
+                      <td className="px-4 py-2">
+                        {service.distance} km
+                      </td> 
                     </tr>
-                  </tbody>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={3} className="py-8 text-center">
+                      No services available
+                    </td>
+                  </tr>
+                )}
+              </tbody>
                 </table>
               </div>
             </div>

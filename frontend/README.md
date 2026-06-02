@@ -74,6 +74,9 @@ npm run dev
 
 # Backend Setup and Configuration 
 
+there is a authorize lock when you open the swagger using localhost/8000/docs in the right corner 
+first open the authorize lock then use username and password of admin no morer field require
+when its open you can test your all APIs
 
 # Install Python
 
@@ -94,6 +97,8 @@ npm run dev
 3.Activate the virtual environment
 
 - venv\Scripts\activate
+
+4.if you get my path in backend then use command - deactivate then again - venv\Scripts\activate
 
 # Install Required Dependencies
 
@@ -157,6 +162,11 @@ backend/
 - Check PostgreSQL Version:
 
 - SELECT version();
+
+# Database Username & Password
+
+before run the code please insure that your database username & password is correct 
+for this pls check config.py file
 
 # Database tables & Query
 SELECT * FROM services;
@@ -242,7 +252,7 @@ Implement APIs:
 .POST Service
 .PUT Service
 .DELETE Service
-.Nearby Search API
+.Nearby Search API -using PostGIS
 
 Register router in main.py.
 
@@ -276,6 +286,9 @@ for PostGIS distance queries.
 Admin Credentials:
 Username: Kalpesh
 Password: admin123
+
+ if these username n password is not valid then you have to create this in swagger -localhost/8000/docs 
+ then go to the create-admin 
 
 Create Files:
 

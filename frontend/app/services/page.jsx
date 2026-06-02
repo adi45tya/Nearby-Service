@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import api from "../lib/api";
 import {
   Search,
   MapPin,
@@ -61,7 +62,10 @@ function TopNav() {
 }
 
 export default function ServicesPage() {
+
+const [services, setServices] = useState([]);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [ratingFilter, setRatingFilter] = useState("all");
 
@@ -71,48 +75,56 @@ export default function ServicesPage() {
   const [page, setPage] = useState(1);
   const [showFilters, setShowFilters] = useState(true);
 
+useEffect(() => {
+  const loadServices = async () => {
+    try {
+      setLoading(true);
+
+      const res = await api.get("/services"); 
+      setServices(res.data);
+
+    } catch (err) {
+      console.log("API Error:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  loadServices();
+}, []);
+
   const filtered = useMemo(() => {
-    let result = [];
+  let result = [...services];
 
-    if (search) {
-      result = result.filter(
-        (s) =>
-          s.name.toLowerCase().includes(search.toLowerCase()) ||
-          s.category.toLowerCase().includes(search.toLowerCase())
-      );
-    }
+  if (search) {
+    result = result.filter((s) =>
+      s.name.toLowerCase().includes(search.toLowerCase()) ||
+      s.category.toLowerCase().includes(search.toLowerCase())
+    );
+  }
 
-    if (categoryFilter !== "all") {
-      result = result.filter((s) => s.category === categoryFilter);
-    }
+  if (categoryFilter !== "all") {
+    result = result.filter((s) => s.category === categoryFilter);
+  }
 
-    if (ratingFilter !== "all") {
-      result = result.filter(
-        (s) => s.rating >= parseFloat(ratingFilter)
-      );
-    }
+  if (ratingFilter !== "all") {
+    result = result.filter((s) => s.rating >= parseFloat(ratingFilter));
+  }
 
-    result.sort((a, b) => {
-      let av = a[sortField];
-      let bv = b[sortField];
+  result.sort((a, b) => {
+    let av = a[sortField];
+    let bv = b[sortField];
 
-      if (typeof av === "string") av = av.toLowerCase();
-      if (typeof bv === "string") bv = bv.toLowerCase();
+    if (typeof av === "string") av = av.toLowerCase();
+    if (typeof bv === "string") bv = bv.toLowerCase();
 
-      if (av < bv) return sortDir === "asc" ? -1 : 1;
-      if (av > bv) return sortDir === "asc" ? 1 : -1;
+    return av < bv ? (sortDir === "asc" ? -1 : 1)
+         : av > bv ? (sortDir === "asc" ? 1 : -1)
+         : 0;
+  });
 
-      return 0;
-    });
-
-    return result;
-  }, [
-    search,
-    categoryFilter,
-    ratingFilter,
-    sortField,
-    sortDir,
-  ]);
+  return result;
+}, [services, search, categoryFilter, ratingFilter, sortField, sortDir]);
 
   const totalPages = Math.max(
     1,
@@ -380,7 +392,7 @@ export default function ServicesPage() {
                           </div>
 
                           <span className="font-medium text-slate-700">
-                            {service.rating.toFixed(1)}
+                           {(service.rating ?? 0).toFixed(1)}
                           </span>
 
                         </div>
@@ -391,7 +403,7 @@ export default function ServicesPage() {
                       <td className="px-4 py-4">
 
                         <span className="bg-slate-100 px-2 py-1 rounded-md text-xs font-mono">
-                          {service.lat.toFixed(4)}
+                          {service.latitude.toFixed(4)}
                         </span>
 
                       </td>
@@ -400,7 +412,7 @@ export default function ServicesPage() {
                       <td className="px-4 py-4">
 
                         <span className="bg-slate-100 px-2 py-1 rounded-md text-xs font-mono">
-                          {service.lng.toFixed(4)}
+                          {service.longitude.toFixed(4)}
                         </span>
 
                       </td>
@@ -409,7 +421,7 @@ export default function ServicesPage() {
                       <td className="px-4 py-4">
 
                         <span className="text-slate-500 text-xs">
-                          {service.createdAt}
+                          {service.created_at}
                         </span>
 
                       </td>

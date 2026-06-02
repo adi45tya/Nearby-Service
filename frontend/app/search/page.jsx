@@ -93,7 +93,7 @@ const onSearch = async (e) => {
 
   try {
     const response = await fetch(
-      `http://localhost:8000/services/nearby?latitude=${lat}&longitude=${lng}&radius=5000`
+      `http://localhost:8000/services/nearby?latitude=${lat}&longitude=${lng}&radius=5`
     );
 
     const data = await response.json();

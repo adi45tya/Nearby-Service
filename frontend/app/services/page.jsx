@@ -421,7 +421,7 @@ useEffect(() => {
                       <td className="px-4 py-4">
 
                         <span className="text-slate-500 text-xs">
-                          {service.createdAt}
+                          {service.created_at}
                         </span>
 
                       </td>

@@ -1,4 +1,4 @@
-export const CATEGORIES = ["Hospital", "ATM", "Shop", "Restaurant", "Pharmacy"];
+export const CATEGORIES = ["Hospital", "ATM", "Shop"];
 
 export const SERVICES = [
   { id: "1", name: "City General Hospital", category: "Hospital", rating: 4.6, lat: 28.6139, lng: 77.209, createdAt: "2024-11-12" },
